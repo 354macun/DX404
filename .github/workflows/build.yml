@@ -10,12 +10,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: microsoft/setup-msbuild@v2
       - name: Configure
         run: cmake -B build -A x64
+      - name: Show build folder
+        if: always()
+        run: Get-ChildItem -Path build | Select-Object Name
       - name: Build
-        run: msbuild build/DX404Clone.sln /p:Configuration=Release /m
+        run: cmake —build build —config Release —target DX404Clone_VST3
       - name: List results
+        if: always()
         run: Get-ChildItem -Path build/DX404Clone_artefacts -Recurse -Depth 3 | Select-Object FullName
       - uses: actions/upload-artifact@v4
         with:
