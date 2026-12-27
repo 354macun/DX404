@@ -12,12 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Configure
         run: cmake -B build -A x64
-      - name: Build
-        run: cmake —build build —config Release —parallel
+      - name: Build VST3
+        run: cmake —build build —config Release —target DX404Clone_VST3 —parallel
       - name: List results
-        run: Get-ChildItem -Path build -Recurse -Filter *.vst3 | Select-Object FullName
+        run: |
+          Get-ChildItem -Path build -Recurse -Include *.vst3 | Select-Object FullName
+          Get-ChildItem -Path build/DX404Clone_artefacts -Recurse -Depth 3 | Select-Object FullName
       - uses: actions/upload-artifact@v4
         with:
-          name: DX404Clone-Windows-VST3
-          path: build/**/*.vst3
+          name: DX404Clone-Windows
+          path: build/DX404Clone_artefacts
           if-no-files-found: error
