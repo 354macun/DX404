@@ -10,16 +10,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
       - name: Configure
         run: cmake -B build -A x64
-      - name: Build VST3
-        run: cmake —build build —config Release —target DX404Clone_VST3 —parallel
+      - name: Build
+        run: msbuild build/DX404Clone.sln /p:Configuration=Release /m
       - name: List results
-        run: |
-          Get-ChildItem -Path build -Recurse -Include *.vst3 | Select-Object FullName
-          Get-ChildItem -Path build/DX404Clone_artefacts -Recurse -Depth 3 | Select-Object FullName
+        run: Get-ChildItem -Path build/DX404Clone_artefacts -Recurse -Depth 3 | Select-Object FullName
       - uses: actions/upload-artifact@v4
         with:
           name: DX404Clone-Windows
-          path: build/DX404Clone_artefacts
+          path: build/DX404Clone_artefacts/Release
           if-no-files-found: error
