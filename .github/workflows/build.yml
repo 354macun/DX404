@@ -14,7 +14,10 @@ jobs:
         run: cmake -B build -A x64
       - name: Build
         run: cmake —build build —config Release —parallel
+      - name: List results
+        run: Get-ChildItem -Path build -Recurse -Filter *.vst3 | Select-Object FullName
       - uses: actions/upload-artifact@v4
         with:
           name: DX404Clone-Windows-VST3
-          path: build/DX404Clone_artefacts/Release/VST3/
+          path: build/**/*.vst3
+          if-no-files-found: error
